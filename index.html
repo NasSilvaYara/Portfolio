@@ -1088,6 +1088,44 @@
       opacity: 1;
     }
 
+    /* SELETOR DE IDIOMA */
+    .botao-idioma {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--papel-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: 999px;
+      color: var(--tinta);
+      font-family: var(--fonte-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .botao-idioma:hover {
+      border-color: var(--azul);
+    }
+
+    .botao-idioma .opcao-idioma {
+      opacity: 0.4;
+      transition: opacity 0.2s ease;
+    }
+
+    .botao-idioma .opcao-idioma.ativo {
+      opacity: 1;
+      color: var(--azul);
+    }
+
+    .grupo-controles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     @media (max-width: 860px) {
 
       .prancha,
@@ -1343,17 +1381,22 @@
 
       <nav>
         <ul>
-          <li><button type="button" class="botao-nav ativo" data-alvo="inicio">Início</button></li>
-          <li><button type="button" class="botao-nav" data-alvo="projetos">Projetos</button></li>
-          <li><button type="button" class="botao-nav" data-alvo="curriculo">Currículo</button></li>
-          <li><button type="button" class="botao-nav" data-alvo="contato">Contato</button></li>
+          <li><button type="button" class="botao-nav ativo" data-alvo="inicio" data-i18n="navInicio">Início</button></li>
+          <li><button type="button" class="botao-nav" data-alvo="projetos" data-i18n="navProjetos">Projetos</button></li>
+          <li><button type="button" class="botao-nav" data-alvo="curriculo" data-i18n="navCurriculo">Currículo</button></li>
+          <li><button type="button" class="botao-nav" data-alvo="contato" data-i18n="navContato">Contato</button></li>
         </ul>
       </nav>
 
-      <div>
+      <div class="grupo-controles">
+        <button type="button" id="alternarIdioma" class="botao-idioma" title="Switch language / Trocar idioma">
+          <span class="opcao-idioma" data-idioma-opcao="pt">PT</span>
+          <span aria-hidden="true">/</span>
+          <span class="opcao-idioma" data-idioma-opcao="en">EN</span>
+        </button>
         <button type="button" id="alternarTema" class="botao-tema" title="Alternar modo claro/escuro">
           <span class="icone-tema" id="iconeTema">🌙</span>
-          <span id="rotuloTema">Escuro</span>
+          <span id="rotuloTema" data-i18n="temaEscuro">Escuro</span>
         </button>
       </div>
     </div>
@@ -1364,12 +1407,12 @@
     <section id="inicio" class="inicio secao-pagina ativa">
       <div class="contenedor">
         <h1>
-          <span class="linha-prefixo">Olá, Eu sou</span>
-          <span class="linha-nome">Yara Nascimento da</span>
-          <span class="linha-sobrenome">Silva.</span>
+          <span class="linha-prefixo" data-i18n="heroPrefixo">Olá, Eu sou</span>
+          <span class="linha-nome" data-i18n="heroNome">Yara Nascimento da</span>
+          <span class="linha-sobrenome" data-i18n="heroSobrenome">Silva.</span>
         </h1>
 
-        <p class="cargo-inicio">
+        <p class="cargo-inicio" data-i18n="heroCargo">
           Estudante de DSM na FATEC Itaquera. Tenho experiência com desenvolvimento web, bancos de dados e automação de
           processos,
           construída em projetos acadêmicos e no meu trabalho atual no Hospital São Paulo. Buscando estágio na área de
@@ -1377,13 +1420,13 @@
         </p>
 
         <div class="acoes-inicio">
-          <button type="button" class="botao-pula" data-alvo="projetos">
+          <button type="button" class="botao-pula" data-alvo="projetos" data-i18n="heroBotaoProjetos">
             Ver Projetos ↓
           </button>
-          <button type="button" class="botao-pula secundario" data-alvo="curriculo">
+          <button type="button" class="botao-pula secundario" data-alvo="curriculo" data-i18n="heroBotaoCurriculo">
             Ver Currículo
           </button>
-          <button type="button" class="botao-pula secundario" data-alvo="contato">
+          <button type="button" class="botao-pula secundario" data-alvo="contato" data-i18n="heroBotaoContato">
             Contato
           </button>
         </div>
@@ -1405,8 +1448,8 @@
     <section id="projetos" class="secao-pagina espacamento-secao">
       <div class="contenedor">
         <div class="cabecalho-secao">
-          <h2>Meus Projetos</h2>
-          <span class="sub-secao">Na prática</span>
+          <h2 data-i18n="projetosTitulo">Meus Projetos</h2>
+          <span class="sub-secao" data-i18n="projetosSubtitulo">Na prática</span>
         </div>
 
         <div class="contenedor-pranchas">
@@ -1418,13 +1461,13 @@
             </video>
             <div class="conteudo-prancha">
               <div class="numero-prancha">01</div>
-              <h3 class="titulo-prancha">Projeto Memorial Carandiru</h3>
+              <h3 class="titulo-prancha" data-i18n="p1Titulo">Projeto Memorial Carandiru</h3>
               <div class="etiquetas-contexto">
-                <span class="etiqueta-contexto">EM ANDAMENTO</span>
-                <span class="etiqueta-contexto">Estágio</span>
-                <span class="etiqueta-contexto">Em Grupo</span>
+                <span class="etiqueta-contexto" data-i18n="tagAndamento">EM ANDAMENTO</span>
+                <span class="etiqueta-contexto" data-i18n="tagEstagio">Estágio</span>
+                <span class="etiqueta-contexto" data-i18n="tagGrupo">Em Grupo</span>
               </div>
-              <p class="descricao-prancha">
+              <p class="descricao-prancha" data-i18n="p1Descricao">
                 Projeto acadêmico feito em parceria com a ETEC Parque da Juventude para criar o site do acervo histórico
                 do Memorial Carandiru.
                 Fiquei responsável por levantar os requisitos do projeto, organizar a navegação do site e desenvolver o
@@ -1440,9 +1483,9 @@
 
               <div class="acoes-prancha">
                 <a class="botao-pula" href="https://espaco-memorial-carandiru.netlify.app/" target="_blank"
-                  rel="noopener">Ver Projeto ↗</a>
+                  rel="noopener" data-i18n="verProjeto">Ver Projeto ↗</a>
                 <a class="botao-pula secundario" href="https://github.com/davinyleticia/espaco-memorial-carandiru"
-                  target="_blank" rel="noopener">Ver Repositório ↗</a>
+                  target="_blank" rel="noopener" data-i18n="verRepositorio">Ver Repositório ↗</a>
               </div>
             </div>
           </article>
@@ -1454,14 +1497,14 @@
             </div>
             <div class="conteudo-prancha">
               <div class="numero-prancha">02</div>
-              <h3 class="titulo-prancha">Plataforma De Mapeamento de ONGs — Apoio Oncológico</h3>
+              <h3 class="titulo-prancha" data-i18n="p2Titulo">Plataforma De Mapeamento de ONGs — Apoio Oncológico</h3>
               <div class="etiquetas-contexto">
-                <span class="etiqueta-contexto">EM ANDAMENTO</span>
-                <span class="etiqueta-contexto">Acadêmico</span>
-                <span class="etiqueta-contexto">Conceitual</span>
-                <span class="etiqueta-contexto">Em Grupo</span>
+                <span class="etiqueta-contexto" data-i18n="tagAndamento">EM ANDAMENTO</span>
+                <span class="etiqueta-contexto" data-i18n="tagAcademico">Acadêmico</span>
+                <span class="etiqueta-contexto" data-i18n="tagConceitual">Conceitual</span>
+                <span class="etiqueta-contexto" data-i18n="tagGrupo">Em Grupo</span>
               </div>
-              <p class="descricao-prancha">
+              <p class="descricao-prancha" data-i18n="p2Descricao">
                 Projeto em desenvolvimento para conectar pacientes oncológicos a ONGs de apoio e doação de perucas, por
                 localização. Estruturei o banco de dados em MySQL e criei a API em Python,
                 além de scripts que buscam e atualizam automaticamente o cadastro das instituições — assim os dados
@@ -1475,9 +1518,9 @@
                 <span class="etiqueta-blueprint">JavaScript</span>
               </div>
               <div class="acoes-prancha">
-                <a class="botao-pula" href="ZZZZZZZZZZZ" target="_blank" rel="noopener">Ver Projeto ↗</a>
+                <a class="botao-pula" href="ZZZZZZZZZZZ" target="_blank" rel="noopener" data-i18n="verProjeto">Ver Projeto ↗</a>
                 <a class="botao-pula secundario" href="https://github.com/NasSilvaYara/Apoio-Onco4" target="_blank"
-                  rel="noopener">Ver Repositório ↗</a>
+                  rel="noopener" data-i18n="verRepositorio">Ver Repositório ↗</a>
               </div>
             </div>
           </article>
@@ -1491,13 +1534,13 @@
             </div>
             <div class="conteudo-prancha">
               <div class="numero-prancha">03</div>
-              <h3 class="titulo-prancha">Sistema de Agendamento — Salão de Beleza</h3>
+              <h3 class="titulo-prancha" data-i18n="p3Titulo">Sistema de Agendamento — Salão de Beleza</h3>
               <div class="etiquetas-contexto">
-                <span class="etiqueta-contexto">CONCLUÍDO</span>
-                <span class="etiqueta-contexto">Comercial</span>
-                <span class="etiqueta-contexto">Em Grupo</span>
+                <span class="etiqueta-contexto" data-i18n="tagConcluido">CONCLUÍDO</span>
+                <span class="etiqueta-contexto" data-i18n="tagComercial">Comercial</span>
+                <span class="etiqueta-contexto" data-i18n="tagGrupo">Em Grupo</span>
               </div>
-              <p class="descricao-prancha">
+              <p class="descricao-prancha" data-i18n="p3Descricao">
                 Site desenvolvido para automatizar e divulgar os serviços de um salão de beleza, com três telas: geral,
                 usuário e paciente.
                 Desenvolvi a lógica de funcionamento em PHP e o banco de dados em MySQL, com cadastro, edição, consulta
@@ -1511,9 +1554,9 @@
                 <span class="etiqueta-blueprint">CSS3</span>
               </div>
               <div class="acoes-prancha">
-                <a class="botao-pula" href="XXXXXXXXX" target="_blank" rel="noopener">Ver Projeto ↗</a>
+                <a class="botao-pula" href="XXXXXXXXX" target="_blank" rel="noopener" data-i18n="verProjeto">Ver Projeto ↗</a>
                 <a class="botao-pula secundario" href="https://github.com/NasSilvaYara/marcella_MasterDesign"
-                  target="_blank" rel="noopener">Ver Repositório ↗</a>
+                  target="_blank" rel="noopener" data-i18n="verRepositorio">Ver Repositório ↗</a>
               </div>
             </div>
           </article>
@@ -1527,14 +1570,14 @@
             </div>
             <div class="conteudo-prancha">
               <div class="numero-prancha">04</div>
-              <h3 class="titulo-prancha">Portfólio</h3>
+              <h3 class="titulo-prancha" data-i18n="p4Titulo">Portfólio</h3>
               <div class="etiquetas-contexto">
-                <span class="etiqueta-contexto">CONCLUÍDO</span>
-                <span class="etiqueta-contexto">Pessoal</span>
-                <span class="etiqueta-contexto">Individual</span>
-                <span class="etiqueta-contexto">Portfólio Profissional</span>
+                <span class="etiqueta-contexto" data-i18n="tagConcluido">CONCLUÍDO</span>
+                <span class="etiqueta-contexto" data-i18n="tagPessoal">Pessoal</span>
+                <span class="etiqueta-contexto" data-i18n="tagIndividual">Individual</span>
+                <span class="etiqueta-contexto" data-i18n="tagPortfolioProfissional">Portfólio Profissional</span>
               </div>
-              <p class="descricao-prancha">
+              <p class="descricao-prancha" data-i18n="p4Descricao">
                 Um site feito em JavaScript, HTML5 e CSS3, sem uso de frameworks prontos.
                 Desenvolvi a navegação entre as seções, o botão de alternar entre tema claro e escuro (que salva a
                 preferência do usuário)
@@ -1548,9 +1591,9 @@
                 <span class="etiqueta-blueprint">Print.js</span>
               </div>
               <div class="acoes-prancha">
-                <a class="botao-pula" href="nassilvayara.github.io/CreatedbyYara/" target="_blank" rel="noopener">Ver Projeto ↗</a>
+                <a class="botao-pula" href="nassilvayara.github.io/CreatedbyYara/" target="_blank" rel="noopener" data-i18n="verProjeto">Ver Projeto ↗</a>
                 <a class="botao-pula secundario" href="https://github.com/NasSilvaYara/CreatedbyYara"
-                  target="_blank" rel="noopener">Ver Repositório ↗</a>
+                  target="_blank" rel="noopener" data-i18n="verRepositorio">Ver Repositório ↗</a>
               </div>
             </div>
           </article>
@@ -1562,17 +1605,17 @@
     <section id="curriculo" class="secao-pagina espacamento-secao">
       <div class="contenedor">
         <div class="cabecalho-secao">
-          <h2>Meu Currículo</h2>
-          <span class="sub-secao">Formato A4</span>
+          <h2 data-i18n="curriculoTitulo">Meu Currículo</h2>
+          <span class="sub-secao" data-i18n="curriculoSubtitulo">Formato A4</span>
         </div>
         <div class="envoltorio-a4">
           <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="curriculo-yara-da-silva.pdf" target="_blank" rel="noopener noreferrer"
-              class="botao-pula btn-imprimir">
+            <a id="linkVisualizarPdf" href="curriculo-yara-da-silva.pdf" target="_blank" rel="noopener noreferrer"
+              class="botao-pula btn-imprimir" data-i18n="btnVisualizar">
               Visualizar / Imprimir
             </a>
-            <a href="curriculo-yara-da-silva.pdf" download="Curriculo_Yara_Da_Silva.pdf"
-              class="botao-pula btn-imprimir">
+            <a id="linkBaixarPdf" href="curriculo-yara-da-silva.pdf" download="Curriculo_Yara_Da_Silva.pdf"
+              class="botao-pula btn-imprimir" data-i18n="btnBaixar">
               Baixar PDF
             </a>
           </div>
@@ -1581,7 +1624,7 @@
 
             <div class="cabecalho-a4">
               <h1 class="nome-a4">Yara Nascimento da Silva</h1>
-              <p class="contatos-a4">São Paulo, SP • (11) 97826-0711 • nas.silvayara@gmail.com</p>
+              <p class="contatos-a4" data-i18n="cvContatos">São Paulo, SP • (11) 97826-0711 • nas.silvayara@gmail.com</p>
               <div class="links-a4">
                 <a href="https://github.com/NasSilvaYara" target="_blank" rel="noopener">GitHub</a>
                 <span>•</span>
@@ -1590,60 +1633,60 @@
             </div>
 
             <div class="secao-a4">
-              <h3 class="titulo-a4">Objetivo</h3>
-              <div class="corpo-a4">
+              <h3 class="titulo-a4" data-i18n="cvObjetivoTitulo">Objetivo</h3>
+              <div class="corpo-a4" data-i18n="cvObjetivoTexto">
                 Estágio em Desenvolvimento de Software, com interesse em desenvolvimento web, automação e construção de
                 soluções digitais.
               </div>
             </div>
 
             <div class="secao-a4">
-              <h3 class="titulo-a4">Formação Acadêmica</h3>
+              <h3 class="titulo-a4" data-i18n="cvFormacaoTitulo">Formação Acadêmica</h3>
 
               <div class="entrada-a4">
                 <div class="cabecalho-entrada-a4">
                   <span class="titulo-entrada-a4">FATEC Itaquera — Prof. Miguel Reale</span>
-                  <span class="sub-entrada-a4">Em andamento</span>
+                  <span class="sub-entrada-a4" data-i18n="cvEmAndamento">Em andamento</span>
                 </div>
-                <div class="etiquetas-entrada-a4">Tecnólogo em Desenvolvimento de Software Multiplataforma (DSM)</div>
+                <div class="etiquetas-entrada-a4" data-i18n="cvFormacao1">Tecnólogo em Desenvolvimento de Software Multiplataforma (DSM)</div>
               </div>
 
               <div class="entrada-a4">
                 <div class="cabecalho-entrada-a4">
-                  <span class="titulo-entrada-a4">ETEC — Ensino Técnico</span>
-                  <span class="sub-entrada-a4">Concluído</span>
+                  <span class="titulo-entrada-a4" data-i18n="cvEtecNome">ETEC — Ensino Técnico</span>
+                  <span class="sub-entrada-a4" data-i18n="cvConcluido">Concluído</span>
                 </div>
-                <div class="etiquetas-entrada-a4">Técnico em Desenvolvimento de Sistemas</div>
+                <div class="etiquetas-entrada-a4" data-i18n="cvFormacao2">Técnico em Desenvolvimento de Sistemas</div>
               </div>
             </div>
 
             <div class="secao-a4">
-              <h3 class="titulo-a4">Competências Técnicas</h3>
+              <h3 class="titulo-a4" data-i18n="cvCompetenciasTitulo">Competências Técnicas</h3>
               <div class="grade-habilidades-a4">
                 <div class="bloco-habilidade-a4">
-                  <span class="rotulo-habilidade-a4">Linguagens &amp; Web</span>
+                  <span class="rotulo-habilidade-a4" data-i18n="cvHabilidade1Rotulo">Linguagens &amp; Web</span>
                   <span class="valor-habilidade-a4">JavaScript (ES6+), Python, PHP, HTML5, CSS3</span>
                 </div>
                 <div class="bloco-habilidade-a4">
-                  <span class="rotulo-habilidade-a4">Bancos de Dados &amp; Ferramentas</span>
+                  <span class="rotulo-habilidade-a4" data-i18n="cvHabilidade2Rotulo">Bancos de Dados &amp; Ferramentas</span>
                   <span class="valor-habilidade-a4">MySQL, Git, GitHub, Eleventy (11ty), Looker</span>
                 </div>
                 <div class="bloco-habilidade-a4">
-                  <span class="rotulo-habilidade-a4">Conceitos &amp; Processos</span>
+                  <span class="rotulo-habilidade-a4" data-i18n="cvHabilidade3Rotulo">Conceitos &amp; Processos</span>
                   <span class="valor-habilidade-a4">APIs REST, Web Scraping, CRUD, Google Apps Script</span>
                 </div>
               </div>
             </div>
 
             <div class="secao-a4">
-              <h3 class="titulo-a4">Experiência Profissional</h3>
+              <h3 class="titulo-a4" data-i18n="cvExperienciaTitulo">Experiência Profissional</h3>
 
               <div class="entrada-a4">
                 <div class="cabecalho-entrada-a4">
-                  <span class="titulo-entrada-a4">Jovem Aprendiz Administrativo — Ouvidoria</span>
-                  <span class="sub-entrada-a4">Hospital São Paulo | Jul. 2025 – Atual</span>
+                  <span class="titulo-entrada-a4" data-i18n="cvExp1Titulo">Jovem Aprendiz Administrativo — Ouvidoria</span>
+                  <span class="sub-entrada-a4">Hospital São Paulo | Jul. 2025 – <span data-i18n="cvAtual">Atual</span></span>
                 </div>
-                <div class="descricao-entrada-a4">
+                <div class="descricao-entrada-a4" data-i18n="cvExp1Descricao">
                   <p>• Desenvolvimento de automações com Google Apps Script para otimização do tratamento de dados e
                     acompanhamento de chamados.</p>
                   <p>• Controle de indicadores por meio do Google Sheets e apoio na gestão de solicitações entre
@@ -1653,14 +1696,14 @@
             </div>
 
             <div class="secao-a4">
-              <h3 class="titulo-a4">Experiência Acadêmica</h3>
+              <h3 class="titulo-a4" data-i18n="cvExperienciaAcademicaTitulo">Experiência Acadêmica</h3>
 
               <div class="entrada-a4">
                 <div class="cabecalho-entrada-a4">
-                  <span class="titulo-entrada-a4">Estagiária — Projeto Memorial Carandiru</span>
-                  <span class="sub-entrada-a4">ETEC Parque da Juventude | Abr.2026 – Jun.2026 | 60 horas</span>
+                  <span class="titulo-entrada-a4" data-i18n="cvExp2Titulo">Estagiária — Projeto Memorial Carandiru</span>
+                  <span class="sub-entrada-a4">ETEC Parque da Juventude | Abr.2026 – Jun.2026 | <span data-i18n="cv60horas">60 horas</span></span>
                 </div>
-                <div class="descricao-entrada-a4">
+                <div class="descricao-entrada-a4" data-i18n="cvExp2Descricao">
                   <p>• Levantamento de requisitos e desenvolvimento web utilizando HTML5, CSS3, JavaScript e Eleventy
                     (11ty).</p>
                   <p>• Estruturação da navegação e organização do fluxo de trabalho da equipe utilizando metodologia
@@ -1670,19 +1713,19 @@
             </div>
 
             <div class="secao-a4">
-              <h3 class="titulo-a4">Cursos &amp; Certificações</h3>
+              <h3 class="titulo-a4" data-i18n="cvCursosTitulo">Cursos &amp; Certificações</h3>
 
               <div class="lista-cursos-a4">
                 <div class="item-curso-a4">
-                  <span class="nome-curso-a4">Design UX/UI e Programação</span>
+                  <span class="nome-curso-a4" data-i18n="cvCurso1">Design UX/UI e Programação</span>
                   <span class="instituicao-curso-a4">Start Pro | 2022 – 2023</span>
                 </div>
                 <div class="item-curso-a4">
-                  <span class="nome-curso-a4">Assistente Administrativo</span>
+                  <span class="nome-curso-a4" data-i18n="cvCurso2">Assistente Administrativo</span>
                   <span class="instituicao-curso-a4">CEDESP São Lucas | 2023</span>
                 </div>
                 <div class="item-curso-a4">
-                  <span class="nome-curso-a4">Informática</span>
+                  <span class="nome-curso-a4" data-i18n="cvCurso3">Informática</span>
                   <span class="instituicao-curso-a4">Megatoc Cursos | 2018</span>
                 </div>
               </div>
@@ -1697,8 +1740,8 @@
       <div class="contenedor">
         <div class="caixa-contato">
           <div>
-            <h2 class="titulo-contato">Vamos construir algo <span>incrível.</span></h2>
-            <p class="texto-introducao-contato">
+            <h2 class="titulo-contato" data-i18n="contatoTitulo">Vamos construir algo <span>incrível.</span></h2>
+            <p class="texto-introducao-contato" data-i18n="contatoTexto">
               Estou aberta a oportunidades de estágio, projetos freelances ou colaborações em desenvolvimento de
               software e automações.
             </p>
@@ -1707,10 +1750,10 @@
           <div class="metodos-contato">
             <div class="linha-contato">
               <div>
-                <div class="sub-secao">E-mail</div>
+                <div class="sub-secao" data-i18n="contatoEmailRotulo">E-mail</div>
                 <div class="valor-linha-contato">nas.silvayara@gmail.com</div>
               </div>
-              <button type="button" class="botao-copiar-contato"
+              <button type="button" class="botao-copiar-contato" data-i18n="btnCopiar"
                 onclick="copiarTexto('nas.silvayara@gmail.com')">Copiar</button>
             </div>
 
@@ -1720,7 +1763,7 @@
                 <div class="valor-linha-contato">linkedin.com/in/nassilvayara</div>
               </div>
               <a href="https://www.linkedin.com/in/nassilvayara" target="_blank" rel="noopener"
-                class="botao-copiar-contato">Abrir ↗</a>
+                class="botao-copiar-contato" data-i18n="btnAbrir">Abrir ↗</a>
             </div>
 
             <div class="linha-contato">
@@ -1729,20 +1772,20 @@
                 <div class="valor-linha-contato">github.com/NasSilvaYara</div>
               </div>
               <a href="https://github.com/NasSilvaYara" target="_blank" rel="noopener"
-                class="botao-copiar-contato">Abrir ↗</a>
+                class="botao-copiar-contato" data-i18n="btnAbrir">Abrir ↗</a>
             </div>
           </div>
         </div>
 
         <footer class="creditos-rodape">
-          <span>© 2026 Yara Nascimento da Silva. Todos os direitos reservados.</span>
+          <span data-i18n="rodapeCreditos">© 2026 Yara Nascimento da Silva. Todos os direitos reservados.</span>
         </footer>
       </div>
     </section>
 
   </main>
 
-  <div id="notificacao" class="notificacao">Texto copiado para a área de transferência!</div>
+  <div id="notificacao" class="notificacao" data-i18n="notificacaoCopiado">Texto copiado para a área de transferência!</div>
 
   <div id="lightboxOverlay" class="lightbox-overlay">
     <div class="lightbox-conteudo">
@@ -1752,18 +1795,230 @@
   </div>
 
   <script>
+    // ===================== TRADUÇÕES / TRANSLATIONS =====================
+    const traducoes = {
+      pt: {
+        navInicio: "Início",
+        navProjetos: "Projetos",
+        navCurriculo: "Currículo",
+        navContato: "Contato",
+        temaEscuro: "Escuro",
+        temaClaro: "Claro",
+        heroPrefixo: "Olá, Eu sou",
+        heroNome: "Yara Nascimento da",
+        heroSobrenome: "Silva.",
+        heroCargo: "Estudante de DSM na FATEC Itaquera. Tenho experiência com desenvolvimento web, bancos de dados e automação de processos, construída em projetos acadêmicos e no meu trabalho atual no Hospital São Paulo. Buscando estágio na área de tecnologia.",
+        heroBotaoProjetos: "Ver Projetos ↓",
+        heroBotaoCurriculo: "Ver Currículo",
+        heroBotaoContato: "Contato",
+        projetosTitulo: "Meus Projetos",
+        projetosSubtitulo: "Na prática",
+        tagAndamento: "EM ANDAMENTO",
+        tagConcluido: "CONCLUÍDO",
+        tagEstagio: "Estágio",
+        tagGrupo: "Em Grupo",
+        tagAcademico: "Acadêmico",
+        tagConceitual: "Conceitual",
+        tagComercial: "Comercial",
+        tagPessoal: "Pessoal",
+        tagIndividual: "Individual",
+        tagPortfolioProfissional: "Portfólio Profissional",
+        p1Titulo: "Projeto Memorial Carandiru",
+        p1Descricao: "Projeto acadêmico feito em parceria com a ETEC Parque da Juventude para criar o site do acervo histórico do Memorial Carandiru. Fiquei responsável por levantar os requisitos do projeto, organizar a navegação do site e desenvolver o front-end usando HTML5, CSS3, JavaScript e o Eleventy (11ty).",
+        p2Titulo: "Plataforma De Mapeamento de ONGs — Apoio Oncológico",
+        p2Descricao: "Projeto em desenvolvimento para conectar pacientes oncológicos a ONGs de apoio e doação de perucas, por localização. Estruturei o banco de dados em MySQL e criei a API em Python, além de scripts que buscam e atualizam automaticamente o cadastro das instituições — assim os dados ficam sempre atualizados sem precisar de atualização manual.",
+        p3Titulo: "Sistema de Agendamento — Salão de Beleza",
+        p3Descricao: "Site desenvolvido para automatizar e divulgar os serviços de um salão de beleza, com três telas: geral, usuário e paciente. Desenvolvi a lógica de funcionamento em PHP e o banco de dados em MySQL, com cadastro, edição, consulta e exclusão de informações (CRUD).",
+        p4Titulo: "Portfólio",
+        p4Descricao: "Um site feito em JavaScript, HTML5 e CSS3, sem uso de frameworks prontos. Desenvolvi a navegação entre as seções, o botão de alternar entre tema claro e escuro (que salva a preferência do usuário) e a opção de exportar o currículo em PDF, pensando sempre em facilitar a experiência de quem está visitando.",
+        verProjeto: "Ver Projeto ↗",
+        verRepositorio: "Ver Repositório ↗",
+        curriculoTitulo: "Meu Currículo",
+        curriculoSubtitulo: "Formato A4",
+        btnVisualizar: "Visualizar / Imprimir",
+        btnBaixar: "Baixar PDF",
+        cvContatos: "São Paulo, SP • (11) 97826-0711 • nas.silvayara@gmail.com",
+        cvObjetivoTitulo: "Objetivo",
+        cvObjetivoTexto: "Estágio em Desenvolvimento de Software, com interesse em desenvolvimento web, automação e construção de soluções digitais.",
+        cvFormacaoTitulo: "Formação Acadêmica",
+        cvEmAndamento: "Em andamento",
+        cvFormacao1: "Tecnólogo em Desenvolvimento de Software Multiplataforma (DSM)",
+        cvEtecNome: "ETEC — Ensino Técnico",
+        cvConcluido: "Concluído",
+        cvFormacao2: "Técnico em Desenvolvimento de Sistemas",
+        cvCompetenciasTitulo: "Competências Técnicas",
+        cvHabilidade1Rotulo: "Linguagens & Web",
+        cvHabilidade2Rotulo: "Bancos de Dados & Ferramentas",
+        cvHabilidade3Rotulo: "Conceitos & Processos",
+        cvExperienciaTitulo: "Experiência Profissional",
+        cvExp1Titulo: "Jovem Aprendiz Administrativo — Ouvidoria",
+        cvAtual: "Atual",
+        cvExp1Descricao: "<p>• Desenvolvimento de automações com Google Apps Script para otimização do tratamento de dados e acompanhamento de chamados.</p><p>• Controle de indicadores por meio do Google Sheets e apoio na gestão de solicitações entre usuários e setores internos.</p>",
+        cvExperienciaAcademicaTitulo: "Experiência Acadêmica",
+        cvExp2Titulo: "Estagiária — Projeto Memorial Carandiru",
+        cv60horas: "60 horas",
+        cvExp2Descricao: "<p>• Levantamento de requisitos e desenvolvimento web utilizando HTML5, CSS3, JavaScript e Eleventy (11ty).</p><p>• Estruturação da navegação e organização do fluxo de trabalho da equipe utilizando metodologia ágil Kanban.</p>",
+        cvCursosTitulo: "Cursos & Certificações",
+        cvCurso1: "Design UX/UI e Programação",
+        cvCurso2: "Assistente Administrativo",
+        cvCurso3: "Informática",
+        contatoTitulo: 'Vamos construir algo <span>incrível.</span>',
+        contatoTexto: "Estou aberta a oportunidades de estágio, projetos freelances ou colaborações em desenvolvimento de software e automações.",
+        contatoEmailRotulo: "E-mail",
+        btnCopiar: "Copiar",
+        btnAbrir: "Abrir ↗",
+        rodapeCreditos: "© 2026 Yara Nascimento da Silva. Todos os direitos reservados.",
+        notificacaoCopiado: "Texto copiado para a área de transferência!"
+      },
+      en: {
+        navInicio: "Home",
+        navProjetos: "Projects",
+        navCurriculo: "Resume",
+        navContato: "Contact",
+        temaEscuro: "Dark",
+        temaClaro: "Light",
+        heroPrefixo: "Hi, I'm",
+        heroNome: "Yara Nascimento da",
+        heroSobrenome: "Silva.",
+        heroCargo: "Software Engineering student at FATEC Itaquera. I have experience with web development, databases, and process automation, built through academic projects and my current role at Hospital São Paulo. Looking for an internship in tech.",
+        heroBotaoProjetos: "View Projects ↓",
+        heroBotaoCurriculo: "View Resume",
+        heroBotaoContato: "Contact",
+        projetosTitulo: "My Projects",
+        projetosSubtitulo: "In practice",
+        tagAndamento: "IN PROGRESS",
+        tagConcluido: "COMPLETED",
+        tagEstagio: "Internship",
+        tagGrupo: "Group Project",
+        tagAcademico: "Academic",
+        tagConceitual: "Conceptual",
+        tagComercial: "Commercial",
+        tagPessoal: "Personal",
+        tagIndividual: "Individual",
+        tagPortfolioProfissional: "Professional Portfolio",
+        p1Titulo: "Carandiru Memorial Project",
+        p1Descricao: "Academic project developed in partnership with ETEC Parque da Juventude to build the website for the Carandiru Memorial's historical archive. I was responsible for gathering the project requirements, organizing the site's navigation, and building the front-end with HTML5, CSS3, JavaScript, and Eleventy (11ty).",
+        p2Titulo: "NGO Mapping Platform — Oncology Support",
+        p2Descricao: "Project in development to connect cancer patients with support NGOs and wig-donation programs based on location. I structured the MySQL database and built the API in Python, along with scripts that automatically fetch and update the organizations' records — keeping the data always current without manual updates.",
+        p3Titulo: "Booking System — Beauty Salon",
+        p3Descricao: "Website built to automate and promote a beauty salon's services, with three views: general, staff, and client. I developed the business logic in PHP and the MySQL database, with full create, read, update, and delete (CRUD) functionality.",
+        p4Titulo: "Portfolio",
+        p4Descricao: "A website built with JavaScript, HTML5, and CSS3, without any ready-made frameworks. I developed the navigation between sections, the light/dark theme toggle (which saves the user's preference), and the option to export the resume as a PDF, always aiming to make the visitor's experience smoother.",
+        verProjeto: "View Project ↗",
+        verRepositorio: "View Repository ↗",
+        curriculoTitulo: "My Resume",
+        curriculoSubtitulo: "A4 Format",
+        btnVisualizar: "View / Print",
+        btnBaixar: "Download PDF",
+        cvContatos: "São Paulo, Brazil • +55 (11) 97826-0711 • nas.silvayara@gmail.com",
+        cvObjetivoTitulo: "Objective",
+        cvObjetivoTexto: "Software Development internship, with interest in web development, automation, and building digital solutions.",
+        cvFormacaoTitulo: "Education",
+        cvEmAndamento: "In progress",
+        cvFormacao1: "Associate Degree in Multiplatform Software Development (DSM)",
+        cvEtecNome: "ETEC — Technical High School",
+        cvConcluido: "Completed",
+        cvFormacao2: "Technical Diploma in Systems Development",
+        cvCompetenciasTitulo: "Technical Skills",
+        cvHabilidade1Rotulo: "Languages & Web",
+        cvHabilidade2Rotulo: "Databases & Tools",
+        cvHabilidade3Rotulo: "Concepts & Processes",
+        cvExperienciaTitulo: "Professional Experience",
+        cvExp1Titulo: "Administrative Apprentice — Ombudsman's Office",
+        cvAtual: "Present",
+        cvExp1Descricao: "<p>• Built automations with Google Apps Script to streamline data processing and ticket tracking.</p><p>• Tracked KPIs using Google Sheets and supported request management between users and internal departments.</p>",
+        cvExperienciaAcademicaTitulo: "Academic Experience",
+        cvExp2Titulo: "Intern — Carandiru Memorial Project",
+        cv60horas: "60 hours",
+        cvExp2Descricao: "<p>• Gathered requirements and developed the website using HTML5, CSS3, JavaScript, and Eleventy (11ty).</p><p>• Structured the site navigation and organized the team's workflow using the Kanban methodology.</p>",
+        cvCursosTitulo: "Courses & Certifications",
+        cvCurso1: "UX/UI Design and Programming",
+        cvCurso2: "Administrative Assistant",
+        cvCurso3: "Computer Fundamentals",
+        contatoTitulo: 'Let\'s build something <span>amazing.</span>',
+        contatoTexto: "I'm open to internship opportunities, freelance projects, or collaborations in software development and automation.",
+        contatoEmailRotulo: "Email",
+        btnCopiar: "Copy",
+        btnAbrir: "Open ↗",
+        rodapeCreditos: "© 2026 Yara Nascimento da Silva. All rights reserved.",
+        notificacaoCopiado: "Text copied to clipboard!"
+      }
+    };
+
+    // Caminhos dos PDFs por idioma / PDF paths per language
+    const arquivosCurriculo = {
+      pt: { href: "curriculo-yara-da-silva.pdf", download: "Curriculo_Yara_Da_Silva.pdf" },
+      en: { href: "resume-yara-da-silva-en.pdf", download: "Resume_Yara_Da_Silva_EN.pdf" }
+    };
+
+    function aplicarIdioma(idioma) {
+      const dicionario = traducoes[idioma] || traducoes.pt;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const chave = el.getAttribute('data-i18n');
+        if (dicionario[chave] === undefined) return;
+
+        // Elementos que precisam manter HTML interno (ex: <span> aninhado)
+        if (chave === 'contatoTitulo' || chave === 'cvExp1Descricao' || chave === 'cvExp2Descricao') {
+          el.innerHTML = dicionario[chave];
+        } else {
+          el.textContent = dicionario[chave];
+        }
+      });
+
+      // Tema: respeita o tema atual (claro/escuro) ao trocar idioma
+      const temaAtual = document.documentElement.getAttribute('data-theme');
+      const rotuloTemaEl = document.getElementById('rotuloTema');
+      if (rotuloTemaEl) {
+        rotuloTemaEl.textContent = temaAtual === 'escuro' ? dicionario.temaClaro : dicionario.temaEscuro;
+      }
+
+      // Atualiza o <html lang="">
+      document.documentElement.setAttribute('lang', idioma === 'en' ? 'en' : 'pt-BR');
+
+      // Atualiza destaque visual do seletor PT/EN
+      document.querySelectorAll('.opcao-idioma').forEach(span => {
+        span.classList.toggle('ativo', span.getAttribute('data-idioma-opcao') === idioma);
+      });
+
+      // Troca o arquivo de currículo (PDF) de acordo com o idioma
+      const arquivos = arquivosCurriculo[idioma] || arquivosCurriculo.pt;
+      const linkVisualizar = document.getElementById('linkVisualizarPdf');
+      const linkBaixar = document.getElementById('linkBaixarPdf');
+      if (linkVisualizar) linkVisualizar.setAttribute('href', arquivos.href);
+      if (linkBaixar) {
+        linkBaixar.setAttribute('href', arquivos.href);
+        linkBaixar.setAttribute('download', arquivos.download);
+      }
+
+      localStorage.setItem('idioma_preferido', idioma);
+    }
+
+    const alternarIdiomaBtn = document.getElementById('alternarIdioma');
+    alternarIdiomaBtn.addEventListener('click', () => {
+      const idiomaAtual = localStorage.getItem('idioma_preferido') || 'pt';
+      const novoIdioma = idiomaAtual === 'pt' ? 'en' : 'pt';
+      aplicarIdioma(novoIdioma);
+    });
+
+    const idiomaSalvo = localStorage.getItem('idioma_preferido') || 'pt';
+    aplicarIdioma(idiomaSalvo);
+
+    // ===================== TEMA CLARO/ESCURO =====================
     const alternarTemaBtn = document.getElementById('alternarTema');
     const iconeTema = document.getElementById('iconeTema');
     const rotuloTema = document.getElementById('rotuloTema');
 
     function definirTema(tema) {
       document.documentElement.setAttribute('data-theme', tema);
+      const idiomaAtivo = localStorage.getItem('idioma_preferido') || 'pt';
+      const dicionario = traducoes[idiomaAtivo] || traducoes.pt;
       if (tema === 'escuro') {
         iconeTema.textContent = '☀️';
-        rotuloTema.textContent = 'Claro';
+        rotuloTema.textContent = dicionario.temaClaro;
       } else {
         iconeTema.textContent = '🌙';
-        rotuloTema.textContent = 'Escuro';
+        rotuloTema.textContent = dicionario.temaEscuro;
       }
       localStorage.setItem('tema_preferido', tema);
     }
@@ -1815,9 +2070,11 @@
     });
 
     function copiarTexto(texto) {
+      const idiomaAtivo = localStorage.getItem('idioma_preferido') || 'pt';
+      const dicionario = traducoes[idiomaAtivo] || traducoes.pt;
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(texto)
-          .then(() => exibirToast())
+          .then(() => exibirToast(dicionario.notificacaoCopiado))
           .catch(() => fallbackCopiar(texto));
       } else {
         fallbackCopiar(texto);
@@ -1825,6 +2082,8 @@
     }
 
     function fallbackCopiar(texto) {
+      const idiomaAtivo = localStorage.getItem('idioma_preferido') || 'pt';
+      const dicionario = traducoes[idiomaAtivo] || traducoes.pt;
       const areaTexto = document.createElement("textarea");
       areaTexto.value = texto;
       areaTexto.style.position = "fixed";
@@ -1834,7 +2093,7 @@
       areaTexto.select();
       try {
         document.execCommand('copy');
-        exibirToast();
+        exibirToast(dicionario.notificacaoCopiado);
       } catch (err) {
         console.error('Erro ao copiar texto: ', err);
       }
@@ -1844,8 +2103,6 @@
     function exibirToast(mensagem) {
       const notificacao = document.getElementById('notificacao');
       if (mensagem) notificacao.textContent = mensagem;
-      else notificacao.textContent = "Texto copiado para a área de transferência!";
-
       notificacao.classList.add('exibir');
       setTimeout(() => {
         notificacao.classList.remove('exibir');
@@ -1989,9 +2246,9 @@
       window.addEventListener('resize', redimensionarGrid);
       redimensionarGrid();
 
-      const alternarTemaBtn = document.getElementById('alternarTema');
-      if (alternarTemaBtn) {
-        alternarTemaBtn.addEventListener('click', () => {
+      const alternarTemaBtnLocal = document.getElementById('alternarTema');
+      if (alternarTemaBtnLocal) {
+        alternarTemaBtnLocal.addEventListener('click', () => {
           setTimeout(atualizarCorGrade, 50);
         });
       }
